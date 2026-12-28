@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Authorization</title>
+</head>
+<body>
+    <h1>Bank Authorization</h1>
+    <p id="status"></p>
+    <textarea id="code" rows="5" cols="40" readonly hidden></textarea>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get("code");
+
+        history.replaceState(null, "", window.location.pathname);
+
+        if (code) {
+            document.getElementById("status").textContent =
+                "Copy the authorization code into your local application.";
+            document.getElementById("code").value = code;
+            document.getElementById("code").hidden = false;
+        } else {
+            document.getElementById("status").textContent =
+                "Waiting for authorization.";
+        }
+    </script>
+</body>
+</html>
